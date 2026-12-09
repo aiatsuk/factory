@@ -56,7 +56,7 @@ The Requirement Gate is a human decision in this flow, because a wrong requireme
 
 ## Independent final review → `review.md`
 
-Run `factory-critic` once on the final diff, after the QA loop, by a context that did not write the change. Verdict `approve` / `request changes` / `needs human`. BLOCKING or MAJOR findings with a concrete failing case are fixed with a regression test and the affected scenarios are retested; the reviewer then checks only the fixes. An objection without a failing case goes to the Human Owner at approval (`needs human`).
+Run `factory-critic` once on the final diff, after the QA loop, by a context that did not write the change. Verdict `approve` / `request changes` / `needs human`. BLOCKING or MAJOR findings with a concrete failing case are fixed with a regression test and the affected scenarios are retested; the reviewer then checks only the fixes. A BLOCKING or MAJOR objection without a failing case goes to the Human Owner at approval (`needs human`).
 
 ## Release
 
