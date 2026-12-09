@@ -1,22 +1,24 @@
 ---
 name: factory-gates
-description: "AI Factory reference: gate rules (requirement, technical, PR review, QA, merge), Definition of Ready and Done per flow size, tracker status sets with transition rules, and the post-QA decision catalogue. Use when checking whether a factory task may pass to the next stage, when wiring factory statuses into Linear/GitHub Issues/Jira/Tracker, or when deciding what counts as Ready or Done for Small, Medium, or Large tasks."
+description: "AI Factory reference: gate rules (requirement, technical, PR review, QA, merge) as the done criteria at each hand-off, Definition of Ready and Done per flow size, tracker status sets with transition rules, and the post-QA decision catalogue. Use when checking whether a factory task may pass to the next stage, when wiring factory statuses into Linear/GitHub Issues/Jira/Tracker, or when deciding what counts as Ready or Done for Small, Medium, or Large tasks."
 model: inherit
 ---
 
 # factory-gates - gates, DoR/DoD, statuses
 
-Reference skill. Gates are hard checks between stages: a task that fails a gate goes back, not forward.
+Reference skill. A gate is the set of done criteria a stage's artifacts meet before the next stage starts. The stage owner checks them while finishing the stage; a gate is not a separate review pass. Two gates are human decisions: requirements approval in the Large flow and the merge approval in every flow. The result is reviewed once, at the end, by the independent final review (`factory-critic`).
+
+A task that does not meet a gate goes back, not forward.
 
 ## Gate rules
 
-**Requirement Gate** — pass only if: goal clear; user story clear; business rules fixed; acceptance criteria exist; non-goals exist; blocking questions closed; behavior verifiable.
+**Requirement Gate** — the next stage may start only if: goal clear; user story clear; business rules fixed; acceptance criteria exist; non-goals exist; blocking questions closed; behavior verifiable. In the Large flow this gate is the Human Owner's approval: `Requirements Approved` or `Needs Clarification`.
 
-**Technical Gate** — implementation may start only if: affected systems understood; approach chosen; risks described; child tasks small enough; expected tests defined; protected/high-risk areas untouched without approval.
+**Technical Gate** — implementation may start only if: affected systems understood; approach chosen; risks described; child tasks small enough; expected tests defined; protected/high-risk areas untouched without approval; the plan is simple, follows the project's conventions, and fits one PR (below).
 
-**PR Review Gate** — PR may go to QA only if: PR linked to the task; scope did not grow; CI/tests green or reasons documented; review has no blocking issues; known risks recorded.
+**QA Gate** — the task may go to the final review only if: QA plan executed; failed scenarios resolved through triage; blockers fixed; retest done; final QA report ready.
 
-**QA Gate** — task may go to approval only if: QA plan executed; failed scenarios resolved through triage; blockers fixed; retest done; final QA report ready.
+**PR Review Gate** — the PR may go to release approval only if: the independent final review (`factory-critic`) has no open BLOCKING or MAJOR objections; the PR is linked to the task; scope did not grow; CI/tests green or reasons documented; known risks recorded.
 
 **Merge Gate** — merge allowed only if: PR approved; CI green; final QA passed or accepted with explicit non-blocking issues; release dossier ready for Medium/Large; human approval received; rollback understood where needed.
 
@@ -24,9 +26,9 @@ Reference skill. Gates are hard checks between stages: a task that fails a gate 
 
 | Flow | Ready | Done |
 |---|---|---|
-| Small | quick requirement check done; no blocking product questions; affected area known; behavior testable with a short checklist | implementation done; minimal tests added or reason documented; lightweight review passed; smoke QA passed; human approval received |
-| Medium | product rules fixed; final requirements exist; UX behavior spec exists; technical plan exists; QA plan derivable | implementation done; developer tests passed or documented; PR review passed; emulator QA completed; findings triaged; retest passed if needed; human approval received |
-| Large | product discovery completed; requirements gate passed; UX spec exists; technical discovery and architecture completed; decomposition exists; rollout/rollback expectations known | all child tasks completed; tests and PR reviews completed; QA execution plan completed; emulator QA and retest completed; final QA report exists; release dossier exists; human approval received; merge completed under protected branch policy |
+| Small | requirement note done; no blocking product questions; affected area known; behavior testable with a short checklist | implementation done; minimal tests added or reason documented; smoke QA passed; independent final review passed; human approval received |
+| Medium | product rules fixed; final requirements exist; UX behavior spec exists; technical plan exists; QA plan derivable | implementation done; developer tests passed or documented; emulator QA completed; findings triaged; retest passed if needed; independent final review passed; human approval received |
+| Large | product discovery completed; requirements approved by the Human Owner; UX spec exists; technical design completed; decomposition exists; rollout/rollback expectations known | all child tasks completed; tests completed; QA execution plan completed; emulator QA and retest completed; final QA report exists; independent final review passed; release dossier exists; human approval received; merge completed under protected branch policy |
 
 ## Tracker statuses
 
@@ -36,17 +38,17 @@ Full set (Medium/Large):
 New Idea → Task Classification → Needs Product Clarification → Ready for Requirements
 → Requirements Approved → Ready for Technical Discovery → Technical Plan Ready
 → Ready for Decomposition → Ready for Engineering → In Development → Developer Tests
-→ PR Preparation → PR Review → (Needs Code Fix) → Ready for QA → QA In Progress
-→ (QA Failed → QA Triage → Needs Requirements Update / Needs Test Plan Update → Ready for Retest)
-→ Final QA Passed → Ready for Release Approval → Approved for Merge → Merged
-→ Rollout Monitoring → Done
+→ PR Preparation → Ready for QA → QA In Progress
+→ (QA Failed → QA Triage → Needs Code Fix / Needs Requirements Update / Needs Test Plan Update → Ready for Retest)
+→ Final QA Passed → PR Review → (Needs Code Fix) → Ready for Release Approval
+→ Approved for Merge → Merged → Rollout Monitoring → Done
 ```
 
 Simplified set (Small):
 
 ```text
-Task Classification → Ready for Implementation → In Development → Review
-→ Smoke QA → Approved for Merge → Merged → Done
+Task Classification → Ready for Implementation → In Development → Smoke QA
+→ Review → Approved for Merge → Merged → Done
 ```
 
 Transition rules:
@@ -54,8 +56,9 @@ Transition rules:
 ```text
 Needs Product Clarification → must not pass to Technical Discovery.
 Ready for Engineering → only after clear requirements and technical plan.
-Ready for QA → only after PR review.
-Ready for Release Approval → only after QA result and triage of all findings.
+Ready for QA → only after developer tests pass or failures are documented.
+PR Review → only after final QA (smoke QA for Small).
+Ready for Release Approval → only after QA triage of all findings and the final review.
 Approved for Merge → only after human approval and green CI.
 ```
 
@@ -63,7 +66,7 @@ Approved for Merge → only after human approval and green CI.
 
 | Decision | When | Then |
 |---|---|---|
-| Needs Code Fix | code violates requirements | fix → review → retest |
+| Needs Code Fix | code violates requirements | fix with a regression test → retest (the final review covers the fix) |
 | Needs Requirements Update | requirements incomplete/contested | update requirements → impact check → update plan/implementation → retest |
 | Needs Test Plan Update | expected behavior in QA plan wrong | update QA plan → retest scenario |
 | Environment Issue | fixtures/staging/test data broken | fix setup → rerun |
@@ -72,23 +75,23 @@ Approved for Merge → only after human approval and green CI.
 | Block Merge | high severity / data/security/crash/core flow | fix before merge |
 | Needs Human Decision | product vs technical conflict | Human Owner decides |
 
-## Technical Gate: three-axis plan review and PR-size split
+## Technical Gate: simplicity, conventions, PR size
 
-Before the Technical Gate passes for Medium/Large, the technical plan goes through a three-axis review. Each axis is an independent pass/fail check; the plan does not advance to engineering until all three clear (or the gaps are explicitly accepted and recorded).
+For Medium and Large, the technical plan meets three criteria before engineering starts. The Staff Engineer checks them while writing the plan, as part of its done criteria — not as a separate review pass. A gap is either fixed or recorded as accepted.
 
-1. **Simplicity** — is the plan the most straightforward design that still meets every requirement? Flag accidental complexity: speculative abstractions, layers added "for later", new infrastructure where existing patterns suffice. Pass when the plan introduces no complexity that a reviewer cannot justify against a stated requirement.
-2. **Convention adherence** — does the plan follow the active project's architecture, layering, naming, state-management, localization, repository, and CI conventions? Pass when no part of the plan fights established patterns without an approved deviation. Project-specific realization belongs in that project's own documented engineering guidance; do not duplicate it in this portable plugin.
-3. **PR-size** — is the plan small enough to land as one reviewable PR? Pass when scope, file count, and change surface stay within a single coherent review. If it does not, the plan must be split (below).
+1. **Simplicity** — the plan is the most straightforward design that still meets every requirement: no speculative abstractions, no layers added "for later", no new infrastructure where existing patterns suffice.
+2. **Convention adherence** — the plan follows the active project's architecture, layering, naming, state-management, localization, repository, and CI conventions, or names an approved deviation. Project-specific conventions live in that project's own engineering guidance; this portable plugin does not duplicate them.
+3. **PR size** — the plan lands as one reviewable PR. If it does not, propose a split (below).
 
-These three checks are part of Definition of Ready for the engineering stage: a plan that fails any axis is **not Ready** and returns to technical discovery, not forward to `In Development`.
+A plan that misses one of these is not Ready and returns to technical discovery, not forward to `In Development`.
 
-### Plan-too-large → split into part-N plans (human-approved)
+### Plan too large → part-N plans (human-approved)
 
-When the PR-size axis fails, propose a split instead of forcing an oversized PR through. The split is a recommendation, never automatic:
+When the plan does not fit one PR, propose a split instead of forcing an oversized PR through. The split is the Human Owner's decision:
 
-1. **Propose, then wait.** Present the proposed split (the parts, their boundaries, and the merge order) and obtain explicit human approval before generating anything. Keeping the plan as a single PR is always a valid human choice.
+1. **Propose, then wait.** Present the parts, their boundaries, and the merge order, and get explicit approval before generating anything. Keeping the plan as a single PR is always a valid choice.
 2. **One standalone plan per part.** Each part is a complete plan at the same template and detail level as the original — title, type, acceptance criteria, tasks, and file references — so it can be built and reviewed on its own.
-3. **Explicit Dependencies section.** Every part names which prior part(s) must merge first in a `## Dependencies` section. This is what makes the split safe to land incrementally under the Merge Gate's branch policy.
-4. **Mark the original.** Annotate the original plan that it has been split and point to the parts, so no one builds from the superseded whole.
+3. **Explicit Dependencies section.** Every part names which prior part(s) must merge first in a `## Dependencies` section, which is what makes the split safe to land incrementally under the Merge Gate.
+4. **Mark the original.** Annotate the original plan as split and point to the parts, so no one builds from the superseded whole.
 
-Each resulting part re-enters the gates independently: every `part-N` plan must clear the Technical Gate (all three axes) and DoR before its own engineering, and merges in dependency order — a later part is not Ready for merge until the parts it depends on have merged and passed their Merge Gate.
+Each part re-enters the gates on its own: every `part-N` plan meets the Technical Gate and DoR before its engineering, and parts merge in dependency order — a later part is not Ready for merge until the parts it depends on have merged and passed their Merge Gate.

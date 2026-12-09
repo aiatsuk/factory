@@ -6,15 +6,15 @@ model: inherit
 
 # factory-classify - task classification
 
-Task Classification is the first mandatory stage for any idea entering AI Factory. No task may enter a flow without it.
+Task Classification is the first mandatory stage for any idea entering AI Factory. No task may enter a flow without it, because the flow decides how much process the task gets: too little on a risky change ships bugs, too much on a small one wastes the owner's time.
 
-Role: **Product Brain** leads, **Staff Engineer** checks the technical axes. Roles inherit the model from the invoking context — never pin one.
+Role: **Product Brain** leads, **Staff Engineer** covers the technical axes. Roles inherit the model from the invoking context.
 
 ## Input
 
 - Raw idea text (required).
 - Optional context: product area, platform, screen, known constraints, design links, repo/module, current API/model assumptions, analytics requirements, rollout expectations.
-- If the affected area is unclear, fan out short parallel read-only research subagents (one per candidate module/system) instead of scanning the repo serially; they return conclusions only.
+- If the affected area is unclear, look before scoring. Short parallel read-only helpers, one per candidate module or system, are one way to do it; whether to use them is your call.
 
 ## What to assess
 

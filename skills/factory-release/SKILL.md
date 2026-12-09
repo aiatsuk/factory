@@ -7,25 +7,25 @@ effort: high
 
 # factory-release - dossier, approval, merge, rollout
 
-Closing stage for Medium and Large factory flows, after `factory-qa-loop` records the final QA status.
+Closing stage for Medium and Large factory flows, after `factory-qa-loop` records the final QA status and the independent final review (`factory-critic`) has written `review.md`. Its goal is a decision the Human Owner can make in minutes, and a rollout that is watched until it is stable.
 
 ```text
 Release Dossier → Human Approval → Merge → Rollout Monitoring
 ```
 
-Stages run on whatever model the invoking context uses — never pin one.
+The order is load-bearing: approval reads the dossier, and merge waits for approval.
 
 ## 1. Release Dossier — Product Brain
 
-- Input: requirements + PR + review + final QA + known risks.
+- Input: requirements + PR + `review.md` + final QA + known risks.
 - Output → `release-dossier.md` (template in `factory-artifacts`): included / not included, backend changes, client changes, API changes, migrations/config, feature flags, QA status, known risks, known issues, monitoring, rollback plan, release notes, decision (Ready / Not Ready / Needs Human Decision).
 - The dossier must be readable by the Human Owner in minutes: what ships, what does not, what can break, how to roll back.
 
 ## 2. Human Approval — Human Owner
 
 - Input: release dossier + PR + CI status + final QA report.
-- Output: approved / not approved. Not approved → return the task to the exact stage named in the decision (fix, requirements, QA, or dossier).
-- Agents prepare everything; only the Human Owner approves.
+- Output: approved / not approved. Not approved → return the task to the exact stage named in the decision (fix, requirements, QA, review, or dossier).
+- Agents prepare everything; only the Human Owner approves, and open MINOR objections or review findings without a failing case are theirs to accept or send back.
 
 ## 3. Merge — Human / protected branch policy / CI
 

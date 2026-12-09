@@ -1,6 +1,6 @@
 ---
 name: factory-medium
-description: "AI Factory Medium Feature Flow: standard path for features classified Medium — product clarification, final requirements, UX behavior spec, technical plan, decomposition into child tasks, implementation with tests, PR review, emulator QA loop with triage, human approval. Use for 'factory medium', features touching several modules, client state, small APIs, backend+client integration, edge cases, or anything needing emulator QA but no heavyweight release process."
+description: "AI Factory Medium Feature Flow: standard path for features classified Medium — product clarification, final requirements, UX behavior spec, technical plan, decomposition into child tasks, implementation with tests, emulator QA loop with triage, one independent review of the final diff, release dossier, human approval. Use for 'factory medium', features touching several modules, client state, small APIs, backend+client integration, edge cases, or anything needing emulator QA but no heavyweight release process."
 model: inherit
 effort: medium
 ---
@@ -9,68 +9,49 @@ effort: medium
 
 Standard path for features classified Medium by `factory-classify`: several modules, possible client state and small API changes, real edge cases, emulator QA required — but no high-risk zone (payments, auth/security, big migrations, complex rollout).
 
-Pipeline:
-
 ```text
-Classification → Product Clarification → Final Requirements → UX Behavior Spec
-→ Technical Plan → Decomposition → Implementation → Developer Tests
-→ PR Description → PR Review → QA loop (factory-qa-loop)
-→ Release (factory-release) → Merge
+Classification → Requirements (+ UX behavior spec) → Technical plan + decomposition
+→ Implementation + developer tests → PR description → QA loop (factory-qa-loop)
+→ Independent final review (factory-critic) → Release (factory-release) → Merge
 ```
 
-Stages run on whatever model the invoking context uses — never pin one.
+The order is load-bearing: each stage works from the artifacts of the one before, so a later stage does not start on a guess about an earlier one. Within a stage, how the work is split, and whether parts run as helpers or in parallel, is your call (see `ai-factory` for the isolation rules).
 
-## 1. Product Clarification — Product Brain
+There are no review gates between stages. Each stage owner finishes against the done criteria below; the QA loop and one independent review of the final diff check the result.
 
-- Close product rules and questions: exact behaviors, limits, MVP cuts, flag usage.
-- Example shape: "5 fixed reactions; one per user per post; repeated tap removes; selecting another replaces; aggregated counters; no user list in MVP; no notifications in MVP; feature flag on."
-- Output: resolved decisions or blocking questions, recorded in `transcript.md`. Blocking questions open → stop; do not enter technical stages.
+## Requirements — Product Brain → `requirements.md`, `ux-spec.md`
 
-## 2. Final Requirements — Product Brain
+- **Goal:** turn the idea into rules exact enough that the tech plan, the tests, and the QA plan can all be derived from them without product interpretation.
+- Close the product questions first: exact behaviors, limits, MVP cuts, flag usage (example shape: "5 fixed reactions; one per user per post; repeated tap removes; selecting another replaces; aggregated counters; no user list in MVP; no notifications in MVP; feature flag on"). Record the decisions in `transcript.md`. Blocking questions are the user's to answer: while any is open, stop here.
+- **Done when:** `requirements.md` (template in `factory-artifacts`) has goal, user story, MVP scope, business rules, acceptance criteria, non-goals, analytics, and error/offline/unauthorized behavior, with open questions `None`; and `ux-spec.md` covers normal/selected/loading/error/offline/empty states, dark mode and small-screen notes, visual feedback, and behavior after refresh/restart. This is the Requirement Gate in `factory-gates`.
 
-- Turn decisions into verifiable requirements → `requirements.md` (template in `factory-artifacts`): feature, goal, user story, MVP scope, business rules, acceptance criteria, non-goals, analytics, error/offline/unauthorized behavior, open questions (must be `None` to pass the gate).
+## Technical plan and decomposition — Staff Engineer → `tech-plan.md`, `decomposition.md`
 
-## 3. UX Behavior Spec — Product Brain
+- **Goal:** choose the simplest approach that meets every requirement and split it into child tasks an implementer can finish against explicit rules.
+- **Done when:**
+  - `tech-plan.md` (template in `factory-artifacts`) names the affected systems, backend and client changes, API contract, state model, cache behavior, error handling, analytics, feature flag, risks with mitigations, and expected tests;
+  - the plan adds no complexity a reviewer could not justify against a stated requirement, follows the project's own conventions, and fits one reviewable PR — if it does not fit, propose a split as described in `factory-gates` and let the Human Owner decide;
+  - `decomposition.md` lists child tasks with title, area, scope, expected output, expected tests, dependencies, risk, and definition of done, and marks which are independent (no shared files or symbols, no dependency edges).
+- A Large hard trigger surfacing here (new domain model, migration, staged rollout, privacy/security) → escalate via `factory-classify`.
 
-- Describe interface behavior → `ux-spec.md`: normal/selected/loading/error/offline/empty states, dark mode and small screen notes, visual feedback, behavior after refresh/restart.
+## Implementation, tests, PR description — Implementation Engineer → `build-log.md`, `pr-description.md`
 
-## 4. Technical Plan — Staff Engineer
+- **Goal:** implement the child tasks, never the raw feature, and prove each with tests.
+- **Done when:** every child task meets its definition of done; unit/widget/API tests for the requirements and risks pass, with the run output in `build-log.md` (or failures documented with reasons); `pr-description.md` has summary, tests, and risks.
+- Independent child tasks can run in parallel in isolated worktrees, merged in dependency order; tasks sharing files run one after another.
 
-- Input: requirements + UX spec + repo context.
-- Output → `tech-plan.md` (template in `factory-artifacts`): affected systems, backend changes if any, client changes, API contract, state model, cache behavior, error handling, analytics, feature flag, risks and mitigations, expected tests.
-- Check Technical Gate (`factory-gates`) before continuing. If a hard Large trigger surfaces (new domain model, migration, staged rollout, privacy/security), escalate via `factory-classify`.
+## QA loop
 
-## 5. Decomposition — Staff Engineer
+Run `factory-qa-loop`: QA execution plan → emulator QA → QA report → triage of each finding → fix / requirements / test-plan / environment loops → retest → final QA report. A failed scenario goes through triage before anyone fixes it.
 
-- Split the feature into small implementation-ready child tasks → `decomposition.md`.
-- Every child task carries: title, area, scope, expected output, expected tests, dependencies, risk, definition of done.
-- A child task must be small enough for the Implementation Engineer to complete against explicit rules without product interpretation.
-- Mark which child tasks are independent (no shared files, no dependency edges) — these are the parallelization units for the next stage.
+## Independent final review → `review.md`
 
-## 6. Implementation / Tests / PR
+Run `factory-critic` once on the final diff, after the QA loop, by a context that did not write the change. Verdict `approve` / `request changes` / `needs human`. BLOCKING or MAJOR findings with a concrete failing case are fixed with a regression test and the affected scenarios are retested; the reviewer then checks only the fixes.
 
-| Stage | Role | Output |
-|---|---|---|
-| Implementation | Implementation Engineer | code changes per child task → `build-log.md` |
-| Developer Tests | Implementation Engineer | unit/widget/API tests + results |
-| PR Description | Implementation Engineer | summary, tests, risks → `pr-description.md` |
-| PR Review | Staff Engineer | approve / request changes → `review.md` |
+## Release
 
-- The Implementation Engineer works only on child tasks, never on the raw feature.
-- Independent child tasks may run as **parallel implementation subagents in isolated worktrees**, merged in dependency order; tasks sharing files run sequentially. Long builds and test suites go to the background while the next artifact is drafted.
-- PR Review checks architecture, correctness, edge cases, risks, and test quality; run `factory-critic` on the diff before the verdict. Request changes → fix → re-review.
-- PR Review Gate (`factory-gates`) must pass before QA.
-
-## 7. QA loop
-
-Run `factory-qa-loop`: QA execution plan → emulator QA → QA report → product + technical review of findings → triage decisions → fix/requirements/test-plan loops → retest → final QA status.
-
-A failed scenario is never fixed blindly — it goes through triage first.
-
-## 8. Release
-
-Run `factory-release`: release dossier → human approval → merge gate. The Medium dossier may be compact, but the Merge Gate requires it — do not skip to approval without one. The factory run ends at `Approved for Merge`; the merge itself happens under protected branch policy, never by an agent.
+Run `factory-release`: release dossier → human approval → merge gate. The Medium dossier may be compact, but the Merge Gate requires one. The factory run ends at `Approved for Merge`; the merge happens under the protected branch policy; agents never merge.
 
 ## Done when
 
-Requirements fixed; UX behavior described; technical plan ready; decomposition done; implementation via child tasks completed; developer tests passing; PR review passed; QA execution plan completed; findings triaged; blockers fixed and retested; final QA status recorded; release dossier ready; human approval received; PR merged.
+Requirements and UX behavior fixed; technical plan and decomposition ready; child tasks implemented with passing developer tests; QA plan executed, findings triaged, blockers fixed and retested, final QA status recorded; independent final review passed; release dossier ready; human approval received; PR merged.

@@ -2,6 +2,22 @@
 
 All notable changes to AI Factory. Newest first. Each version is tagged `vX.Y.Z` on `main`.
 
+## 1.1.0 — 2026-12-09
+
+- Quality is checked once, on the final result: the Small, Medium and Large flows drop the review and
+  critic passes between stages (Requirements/Technical/PR Review gate passes, the per-diff critic,
+  the Small lightweight review and the per-fix review in the QA loop). Each flow now ends with smoke QA
+  or the QA loop, then one independent review of the final diff (`factory-critic`, now the final
+  review contract with verdicts approve / request changes / needs human), then human approval.
+- Gates are the done criteria a stage meets while it finishes, not separate passes. The human
+  decision points stay: requirements approval in Large (`Requirements Approved` / `Needs
+  Clarification`), the plan split, and the merge approval. Tracker statuses keep their names; PR
+  Review now follows final QA.
+- Stages are written as goal, why and done criteria; the Large flow's 16 numbered stages become seven
+  ordered phases. Whether a role runs as a helper agent is the model's call.
+- Artifact names, templates, decision words and the adb runbook are unchanged.
+- New contract tests for the flow order, stable names, and prompt style.
+
 ## 1.0.3 — 2026-10-24
 
 - Skill frontmatter: every stage inherits the model (the factory pins no model) and sets effort where it

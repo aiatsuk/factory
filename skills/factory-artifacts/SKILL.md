@@ -1,12 +1,12 @@
 ---
 name: factory-artifacts
-description: "AI Factory reference: canonical artifact templates — task classification, final requirements, technical plan, PR description, QA execution plan, QA report, triage decision, release dossier. Use when any factory stage needs to emit its artifact, when checking an artifact for completeness, or when the user asks for a factory template."
+description: "AI Factory reference: canonical artifact templates — task classification, final requirements, technical plan, PR description, QA execution plan, QA report, triage decision, release dossier; the final review format lives in factory-critic. Use when any factory stage needs to emit its artifact, when checking an artifact for completeness, or when the user asks for a factory template."
 model: inherit
 ---
 
 # factory-artifacts - canonical templates
 
-Every factory stage must end in a verifiable artifact. Use these templates verbatim; drop a section only when it is genuinely not applicable and say so.
+Every factory stage ends in a file artifact the next stage, a resumed run, and the Human Owner can read. Use these templates as written, so artifacts from different runs look alike; drop a section only when it is genuinely not applicable and say so. The `review.md` format (objection block and verdict) is defined in `factory-critic`.
 
 ## Task Classification
 

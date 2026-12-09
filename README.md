@@ -1,6 +1,6 @@
 # AI Factory
 
-AI Factory is a self-contained, risk-proportional delivery plugin. It classifies raw ideas, tasks, tickets, bugs, and features, then routes work through a Small, Medium, or Large flow with explicit artifacts, gates, QA, adversarial review, and human approval.
+AI Factory is a self-contained, risk-proportional delivery plugin. It classifies raw ideas, tasks, tickets, bugs, and features, then routes work through a Small, Medium, or Large flow with explicit artifacts, gates, QA, one independent review of the final result, and human approval.
 
 ## Included skills
 
@@ -8,7 +8,7 @@ AI Factory is a self-contained, risk-proportional delivery plugin. It classifies
 - `factory-classify` — mandatory scorecard and flow selection.
 - `factory-small`, `factory-medium`, `factory-large` — delivery flows.
 - `factory-artifacts`, `factory-gates` — artifact templates and gate rules.
-- `factory-critic` — adversarial review contract.
+- `factory-critic` — contract for the one independent review of the final diff.
 - `factory-qa-loop`, `factory-release` — QA and release stages.
 
 The skills ship no scripts, lifecycle hooks, MCP servers, or runtime services; `scripts/release.py` is a maintainer tool for releases only. The bundle runs on the host's active model and does not pin models.
@@ -17,7 +17,7 @@ The skills ship no scripts, lifecycle hooks, MCP servers, or runtime services; `
 
 Install the repository with your host's normal plugin workflow. The root contains a Codex manifest in `.codex-plugin/plugin.json` and a Claude-compatible manifest and marketplace entry in `.claude-plugin/`.
 
-Invoke `$ai-factory`, or ask naturally to classify a task, select a delivery flow, run factory QA, prepare a release dossier, or review an artifact adversarially.
+Invoke `$ai-factory`, or ask naturally to classify a task, select a delivery flow, run factory QA, prepare a release dossier, or review a finished change.
 
 ## Canonical version and updates
 
