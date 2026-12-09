@@ -30,7 +30,7 @@ There are no review gates between stages. Each stage owner finishes against the 
 - **Goal:** choose the simplest approach that meets every requirement and split it into child tasks an implementer can finish against explicit rules.
 - **Done when:**
   - `tech-plan.md` (template in `factory-artifacts`) names the affected systems, backend and client changes, API contract, state model, cache behavior, error handling, analytics, feature flag, risks with mitigations, and expected tests;
-  - the plan adds no complexity a reviewer could not justify against a stated requirement, follows the project's own conventions, and fits one reviewable PR — if it does not fit, propose a split as described in `factory-gates` and let the Human Owner decide;
+  - the plan meets the Technical Gate in `factory-gates`: it adds no complexity a reviewer could not justify against a stated requirement, follows the project's own conventions, fits one reviewable PR (if not, propose a split and let the Human Owner decide), and touches no protected or high-risk area without the Human Owner's approval;
   - `decomposition.md` lists child tasks with title, area, scope, expected output, expected tests, dependencies, risk, and definition of done, and marks which are independent (no shared files or symbols, no dependency edges).
 - A Large hard trigger surfacing here (new domain model, migration, staged rollout, privacy/security) → escalate via `factory-classify`.
 
@@ -46,7 +46,7 @@ Run `factory-qa-loop`: QA execution plan → emulator QA → QA report → triag
 
 ## Independent final review → `review.md`
 
-Run `factory-critic` once on the final diff, after the QA loop, by a context that did not write the change. Verdict `approve` / `request changes` / `needs human`. BLOCKING or MAJOR findings with a concrete failing case are fixed with a regression test and the affected scenarios are retested; the reviewer then checks only the fixes.
+Run `factory-critic` once on the final diff, after the QA loop, by a context that did not write the change. Verdict `approve` / `request changes` / `needs human`. BLOCKING or MAJOR findings with a concrete failing case are fixed with a regression test and the affected scenarios are retested; the reviewer then checks only the fixes. An objection without a failing case goes to the Human Owner at approval (`needs human`).
 
 ## Release
 

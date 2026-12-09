@@ -12,9 +12,9 @@ Every factory flow ends with exactly one review: an adversarial read of the fina
 ## When and on what
 
 - **When:** once per flow, after implementation, tests, and QA (smoke QA for Small, the QA loop for Medium and Large) are finished, so the reviewer sees the code that will ship.
-- **Input:** the final diff, the requirements (`requirements.md`, or the mini-spec for Small), `tech-plan.md`, the test run output, and the QA result (`qa-report.md` or `final-qa.md`).
+- **Input:** the final diff, the requirements (`requirements.md`, the mini-spec for Small, or the triage note for a hotfix), `tech-plan.md` where one exists, the test run output, and the QA result (`qa-report.md` or `final-qa.md`).
 - **Who:** a context that did not write the change — a fresh helper agent where the runtime has one, read-only. If the runtime offers no such context, the review is still done, and `review.md` says it was not independent.
-- **After it:** each BLOCKING or MAJOR finding with a concrete failing case is fixed, with a regression test, and the affected QA scenarios are rerun. The reviewer then checks only those fixes, not the whole diff again. Findings without a concrete failing case are recorded, and the Human Owner decides on them at approval.
+- **After it:** each BLOCKING or MAJOR finding with a concrete failing case is fixed, with a regression test, and the affected QA scenarios are rerun; the reviewer then checks only those fixes, not the whole diff again. A BLOCKING or MAJOR finding the reviewer cannot back with a concrete failing case is not fixed on speculation: the verdict is `needs human`, and the Human Owner decides on it at approval — accept it, or send the task back.
 
 ## Goal
 
@@ -51,4 +51,4 @@ Gate question: <the specific question the Human Owner must answer before approvi
 
 Omit any severity line you have no objection for. If the change is sound, return an empty objection list and say so in the Gate question.
 
-The block goes into the run's `review.md`, followed by the verdict line `Verdict: approve` (no BLOCKING or MAJOR objections left), `Verdict: request changes`, or `Verdict: needs human`.
+The orchestrator writes the block into the run's `review.md`, followed by the verdict line — `Verdict: approve` (no BLOCKING or MAJOR objections left), `Verdict: request changes` (a BLOCKING or MAJOR objection with a concrete failing case), or `Verdict: needs human` (one left for the Human Owner) — and a note if the review was not independent.

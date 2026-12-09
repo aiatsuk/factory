@@ -100,7 +100,7 @@ Whether a role runs as a helper agent, inline, or in parallel with other work is
 
 - Agents never merge. Final merge to main requires Human Owner approval and the protected branch policy.
 - Do not commit, push, open PRs, deploy, or transition tickets unless the user separately asks.
-- Therefore a factory run ends at **`Approved for Merge`**: opening the PR, running CI, and the merge itself happen outside the run, or inside it only on a separate explicit user request. The Merge Gate's CI/merge conditions are checked at merge time by whoever merges.
+- Therefore a factory run ends at **`Approved for Merge`** / ready-for-merge: opening the PR, running CI, and the merge itself happen outside the run, or inside it only on a separate explicit user request. The Merge Gate's CI/merge conditions are checked at merge time by whoever merges.
 - Technical stages wait while blocking product questions are open: ask the questions, record assumptions, separate blocking from non-blocking, and stop.
 - A QA report is input for triage, never an automatic verdict.
 - AI Factory is self-contained: factory stages do not route through other plugins' skills. Roles, the review contract, and the emulator QA runbook are all defined in `factory-*` skills.

@@ -18,12 +18,12 @@ The order is load-bearing: approval reads the dossier, and merge waits for appro
 ## 1. Release Dossier — Product Brain
 
 - Input: requirements + PR + `review.md` + final QA + known risks.
-- Output → `release-dossier.md` (template in `factory-artifacts`): included / not included, backend changes, client changes, API changes, migrations/config, feature flags, QA status, known risks, known issues, monitoring, rollback plan, release notes, decision (Ready / Not Ready / Needs Human Decision).
+- Output → `release-dossier.md` (template in `factory-artifacts`): included / not included, backend changes, client changes, API changes, migrations/config, feature flags, QA status, final review (verdict, open objections, Gate question from `review.md`), known risks, known issues, monitoring, rollback plan, release notes, decision (Ready / Not Ready / Needs Human Decision).
 - The dossier must be readable by the Human Owner in minutes: what ships, what does not, what can break, how to roll back.
 
 ## 2. Human Approval — Human Owner
 
-- Input: release dossier + PR + CI status + final QA report.
+- Input: release dossier + PR + CI status + final QA report + `review.md`. The review's Gate question and any objection marked for the Human Owner are put to them here.
 - Output: approved / not approved. Not approved → return the task to the exact stage named in the decision (fix, requirements, QA, review, or dossier).
 - Agents prepare everything; only the Human Owner approves, and open MINOR objections or review findings without a failing case are theirs to accept or send back.
 
