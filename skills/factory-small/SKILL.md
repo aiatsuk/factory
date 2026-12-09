@@ -59,7 +59,7 @@ Rules:
 ## Independent final review → `review.md`
 
 - **Goal:** one adversarial read of the final diff before the Human Owner sees it, by a context that did not write it. Contract and output format in `factory-critic`.
-- **Done when:** `review.md` holds the objection block and the verdict `approve` / `request changes`. Request changes → fix with a regression test, rerun the affected smoke checks, and have the reviewer check only the fixes.
+- **Done when:** `review.md` holds the objection block and the verdict `approve` / `request changes` / `needs human`. Request changes → fix with a regression test, rerun the affected smoke checks, and have the reviewer check only the fixes. Needs human → the Human Owner decides on the open objection at approval.
 
 ## Human approval → Merge
 

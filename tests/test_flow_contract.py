@@ -72,8 +72,19 @@ class FinalReviewOnceTest(unittest.TestCase):
             approval = steps.index("Human approval") if "Human approval" in steps else steps.index("Release")
             self.assertLess(qa, review, flow)
             self.assertLess(review, approval, flow)
-            self.assertEqual(1, steps.count("review"), flow)
+            self.assertEqual(1, steps.lower().count("review"), flow)
+            self.assertLessEqual(steps.lower().count("critic"), 1, flow)
             self.assertIn("factory-critic", read(flow), flow)
+
+    def test_review_appears_only_in_the_final_review_section(self) -> None:
+        for flow in FLOWS:
+            body = re.sub(r"```text\n.*?```", "", read(flow), count=1, flags=re.S)
+            for section in body.split("\n## ")[1:]:
+                heading = section.splitlines()[0].lower()
+                if "final review" in heading:
+                    continue
+                self.assertNotIn("review", heading, f"{flow}: {heading}")
+                self.assertNotIn("critic", section.lower(), f"{flow}: {heading}")
 
     def test_no_intermediate_review_or_critic_passes(self) -> None:
         forbidden = (
@@ -92,6 +103,27 @@ class FinalReviewOnceTest(unittest.TestCase):
             self.assertIn(token, critic)
         for verdict in ("approve", "request changes", "needs human"):
             self.assertIn(f"Verdict: {verdict}", critic)
+
+
+class ReviewReachesTheOwnerTest(unittest.TestCase):
+    def test_approval_reads_the_review(self) -> None:
+        release = read("factory-release")
+        approval = release.split("## 2. Human Approval", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("`review.md`", approval)
+        self.assertIn("Gate question", approval)
+        self.assertIn("Final review:", read("factory-artifacts"))
+
+    def test_unreproduced_findings_go_to_the_owner_in_every_flow(self) -> None:
+        for flow in FLOWS:
+            self.assertIn("needs human", read(flow), flow)
+        self.assertIn("needs human", read("factory-gates").split("**PR Review Gate**", 1)[1].split("\n\n", 1)[0])
+        self.assertIn("Verdict: needs human", read("factory-critic"))
+
+    def test_protected_area_approval_reaches_medium_and_large(self) -> None:
+        for flow in ("factory-medium", "factory-large"):
+            text = read(flow)
+            self.assertIn("Technical Gate", text, flow)
+            self.assertIn("protected or high-risk area without the Human Owner's approval", text, flow)
 
 
 class PromptStyleTest(unittest.TestCase):

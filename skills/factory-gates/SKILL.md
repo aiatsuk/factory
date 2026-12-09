@@ -6,7 +6,7 @@ model: inherit
 
 # factory-gates - gates, DoR/DoD, statuses
 
-Reference skill. A gate is the set of done criteria a stage's artifacts meet before the next stage starts. The stage owner checks them while finishing the stage; a gate is not a separate review pass. Two gates are human decisions: requirements approval in the Large flow and the merge approval in every flow. The result is reviewed once, at the end, by the independent final review (`factory-critic`).
+Reference skill. A gate is the set of done criteria a stage's artifacts meet before the next stage starts. The stage owner checks them while finishing the stage; a gate is not a separate review pass. Human decisions sit at three gates: requirements approval in the Large flow, approval to touch protected or high-risk areas (Technical Gate), and the merge approval in every flow. The result is reviewed once, at the end, by the independent final review (`factory-critic`).
 
 A task that does not meet a gate goes back, not forward.
 
@@ -18,7 +18,7 @@ A task that does not meet a gate goes back, not forward.
 
 **QA Gate** — the task may go to the final review only if: QA plan executed; failed scenarios resolved through triage; blockers fixed; retest done; final QA report ready.
 
-**PR Review Gate** — the PR may go to release approval only if: the independent final review (`factory-critic`) has no open BLOCKING or MAJOR objections; the PR is linked to the task; scope did not grow; CI/tests green or reasons documented; known risks recorded.
+**PR Review Gate** — the PR may go to release approval only if: the independent final review (`factory-critic`) has no open BLOCKING or MAJOR objections other than those marked `needs human`, which go to the Human Owner with the release decision; the PR is linked to the task; scope did not grow; CI/tests green or reasons documented; known risks recorded.
 
 **Merge Gate** — merge allowed only if: PR approved; CI green; final QA passed or accepted with explicit non-blocking issues; release dossier ready for Medium/Large; human approval received; rollback understood where needed.
 
@@ -40,7 +40,7 @@ New Idea → Task Classification → Needs Product Clarification → Ready for R
 → Ready for Decomposition → Ready for Engineering → In Development → Developer Tests
 → PR Preparation → Ready for QA → QA In Progress
 → (QA Failed → QA Triage → Needs Code Fix / Needs Requirements Update / Needs Test Plan Update → Ready for Retest)
-→ Final QA Passed → PR Review → (Needs Code Fix) → Ready for Release Approval
+→ Final QA Passed → PR Review → (Needs Code Fix → Ready for Retest) → Ready for Release Approval
 → Approved for Merge → Merged → Rollout Monitoring → Done
 ```
 

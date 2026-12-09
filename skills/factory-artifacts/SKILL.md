@@ -261,6 +261,9 @@ Feature flags:
 
 QA status:
 
+Final review:
+(verdict from review.md, open objections, and the Gate question)
+
 Known risks:
 
 Known issues:

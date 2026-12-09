@@ -39,7 +39,7 @@ The Requirement Gate is a human decision in this flow, because a wrong requireme
 - **Goal:** a design that meets every requirement with the least risk, and child tasks small enough to implement without product interpretation.
 - **Done when:**
   - `tech-plan.md` records the discovery (affected systems, data model, API contract, client state model, cache strategy, migration strategy, compatibility, performance, security/privacy, observability, risks and mitigations) and the architectural decision, with the alternatives rejected and why;
-  - the design adds no complexity a reviewer could not justify against a stated requirement, follows the project's own conventions, and fits one reviewable PR — or a split into parts has been proposed and the Human Owner has decided (`factory-gates`);
+  - the design meets the Technical Gate in `factory-gates`: it adds no complexity a reviewer could not justify against a stated requirement, follows the project's own conventions, fits one reviewable PR (or a split into parts has been proposed and the Human Owner has decided), and touches no protected or high-risk area without the Human Owner's approval;
   - `decomposition.md` has the parent task and child tasks, each with title, area, scope, expected output, expected tests, dependencies, risk, and definition of done, and marks which are independent.
 - Discovery across several systems or repositories is a natural place for parallel read-only helpers; whether to use them is your call.
 
@@ -56,7 +56,7 @@ The Requirement Gate is a human decision in this flow, because a wrong requireme
 
 ## Independent final review → `review.md`
 
-Run `factory-critic` once on the final diff, after the QA loop, by a context that did not write the change. Verdict `approve` / `request changes` / `needs human`. BLOCKING or MAJOR findings with a concrete failing case are fixed with a regression test and the affected scenarios are retested; the reviewer then checks only the fixes.
+Run `factory-critic` once on the final diff, after the QA loop, by a context that did not write the change. Verdict `approve` / `request changes` / `needs human`. BLOCKING or MAJOR findings with a concrete failing case are fixed with a regression test and the affected scenarios are retested; the reviewer then checks only the fixes. An objection without a failing case goes to the Human Owner at approval (`needs human`).
 
 ## Release
 
