@@ -4,10 +4,10 @@
   "package": {
     "name": "ai-factory",
     "displayName": "AI Factory",
-    "version": "1.0.3",
+    "version": "1.1.0",
     "repository": "https://github.com/aiatsuk/factory",
     "defaultBranch": "main",
-    "releaseTag": "v1.0.3"
+    "releaseTag": "v1.1.0"
   },
   "entrypoints": {
     "codexManifest": ".codex-plugin/plugin.json",

@@ -1,6 +1,6 @@
 {
   "name": "ai-factory",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Risk-proportional delivery factory for classifying work and running Small, Medium, or Large flows with QA and release gates.",
   "author": {
     "name": "Andrei Iatsuk",
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "AI Factory",
     "shortDescription": "Classify work and run risk-proportional delivery flows.",
-    "longDescription": "AI Factory classifies a raw task, selects a Small, Medium, or Large delivery flow, and supplies artifacts, gates, QA, adversarial review, and human approval rules.",
+    "longDescription": "AI Factory classifies a raw task, selects a Small, Medium, or Large delivery flow, and supplies artifacts, gates, QA, one independent final review, and human approval rules.",
     "developerName": "Andrei Iatsuk",
     "category": "Productivity",
     "capabilities": [
