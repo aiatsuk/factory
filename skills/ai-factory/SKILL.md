@@ -40,7 +40,7 @@ Stages are executed by roles, not by named models. The factory pins no model: ev
 
 The Implementation Engineer works from small verifiable tasks with explicit rules, scope, and expected tests, not from raw ideas ("make reactions"): a raw idea leaves product decisions to the implementer, and those decisions then go unreviewed.
 
-The Reviewer must be a context that did not write the change, since a model grading its own work finds little. Use a fresh helper agent for it where the runtime has one; where it does not, say so in `review.md` so the Human Owner weighs the review accordingly.
+The Reviewer must be a context that did not write the change, since a model grading its own work finds little. Use a fresh helper agent for it where the runtime has one, and give it `high` effort where the runtime lets you set one: a helper started without an effort level runs at the session's. Where the runtime has no such context, say so in `review.md` so the Human Owner weighs the review accordingly.
 
 All roles are defined inside this plugin. AI Factory has no dependencies on other plugins.
 
@@ -55,7 +55,7 @@ Whether a role runs as a helper agent, inline, or in parallel with other work is
 - A human decision point is a barrier: nothing behind it starts before the Human Owner answers, including optimistic work while waiting.
 - Long operations (emulator boot, builds, installs, dependency fetches, long test suites) can start early in the background. A stage that consumes one waits for it and checks its actual result.
 - One emulator is a serial resource; QA runs in parallel only across several devices.
-- Failures are reported, not faked: a failed helper or background job gets one retry with a sharper prompt or fix, then becomes a blocker. An unresolved build or test failure after that retry reopens the tech plan or goes to the Human Owner; a PR never goes forward with undocumented red tests.
+- Failures are reported, not faked. Diagnose a failed helper, build, test, or background job first: an ordinary obstacle (a timeout, a device still booting or busy, a flaky install or fetch, a wrong command or path) is worked through with the access you have (wait and retry, fix the command, use another route) rather than reported as a blocker. A failure that remains after that diagnosis and one retry with a sharper prompt or fix becomes a blocker: an unresolved build or test failure reopens the tech plan or goes to the Human Owner, and a PR never goes forward with undocumented red tests. Something a person deliberately withheld or marked off-limits is not worked around; name it as the blocker.
 
 ## Stages
 
