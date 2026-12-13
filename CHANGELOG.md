@@ -2,6 +2,15 @@
 
 All notable changes to AI Factory. Newest first. Each version is tagged `vX.Y.Z` on `main`.
 
+## 1.1.1 — 2026-12-13
+
+- Failures: a failed helper, build, test or background job is diagnosed first. An ordinary obstacle
+  (a timeout, a busy device, a flaky install, a wrong command) is worked through; only what remains
+  after that and one retry becomes a blocker, and something deliberately withheld is named, not worked
+  around. The red-tests rule is unchanged.
+- The final reviewer is started with `high` effort where the runtime lets one be set, in `ai-factory`
+  and `factory-critic`. Frontmatter `model` and `effort` lines are unchanged.
+
 ## 1.1.0 — 2026-12-09
 
 - Quality is checked once, on the final result: the Small, Medium and Large flows drop the review and

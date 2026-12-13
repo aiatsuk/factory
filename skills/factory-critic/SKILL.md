@@ -13,7 +13,7 @@ Every factory flow ends with exactly one review: an adversarial read of the fina
 
 - **When:** once per flow, after implementation, tests, and QA (smoke QA for Small, the QA loop for Medium and Large) are finished, so the reviewer sees the code that will ship.
 - **Input:** the final diff, the requirements (`requirements.md`, the mini-spec for Small, or the triage note for a hotfix), `tech-plan.md` where one exists, the test run output, and the QA result (`qa-report.md` or `final-qa.md`).
-- **Who:** a context that did not write the change — a fresh helper agent where the runtime has one, read-only. If the runtime offers no such context, the review is still done, and `review.md` says it was not independent.
+- **Who:** a context that did not write the change — a fresh helper agent where the runtime has one, read-only, at `high` effort where the runtime lets you set it. If the runtime offers no such context, the review is still done, and `review.md` says it was not independent.
 - **After it:** each BLOCKING or MAJOR finding with a concrete failing case is fixed, with a regression test, and the affected QA scenarios are rerun; the reviewer then checks only those fixes, not the whole diff again. A BLOCKING or MAJOR finding the reviewer cannot back with a concrete failing case is not fixed on speculation: the verdict is `needs human`, and the Human Owner decides on it at approval — accept it, or send the task back.
 
 ## Goal

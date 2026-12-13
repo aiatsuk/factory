@@ -140,6 +140,22 @@ class PromptStyleTest(unittest.TestCase):
             self.assertNotIn("Delegate roles to subagents", text, name)
         self.assertIn("is your call", read("ai-factory"))
 
+    def test_ordinary_obstacles_are_worked_through_before_a_blocker(self) -> None:
+        text = read("ai-factory")
+        line = next(l for l in text.splitlines() if l.startswith("- Failures are reported, not faked"))
+        self.assertIn("ordinary obstacle", line)
+        self.assertIn("one retry", line)
+        self.assertIn("becomes a blocker", line)
+        self.assertIn("undocumented red tests", line)
+        self.assertIn("deliberately withheld", line)
+
+    def test_final_reviewer_is_started_at_high_effort(self) -> None:
+        for skill in ("ai-factory", "factory-critic"):
+            text = read(skill)
+            self.assertIn("`high` effort where the runtime lets you set", text, skill)
+        self.assertIn("did not write", read("factory-critic"))
+        self.assertIn("say so in `review.md`", read("ai-factory"))
+
     def test_every_skill_inherits_the_model(self) -> None:
         for name, text in all_skills().items():
             front = text.split("---", 2)[1]
