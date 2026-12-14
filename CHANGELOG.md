@@ -2,7 +2,7 @@
 
 All notable changes to AI Factory. Newest first. Each version is tagged `vX.Y.Z` on `main`.
 
-## 1.1.1 — 2026-12-13
+## 1.1.1 — 2026-12-14
 
 - Failures: a failed helper, build, test or background job is diagnosed first. An ordinary obstacle
   (a timeout, a busy device, a flaky install, a wrong command) is worked through; only what remains
