@@ -2,7 +2,6 @@
 name: factory-small
 description: "AI Factory Small Task Flow: fast path for local, low-risk tasks classified as Small — requirement note, mini tech plan, scoped implementation with tests, PR description, smoke QA, one independent review of the final diff, human approval. Use for 'factory small', small classified tasks like sort changes, visual states, lint/warning fixes, empty states, text fixes, analytics events, small bugs, or local widgets."
 model: inherit
-effort: medium
 ---
 
 # factory-small - Small Task Flow
