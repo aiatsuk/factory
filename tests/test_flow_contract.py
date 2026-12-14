@@ -161,6 +161,14 @@ class PromptStyleTest(unittest.TestCase):
             front = text.split("---", 2)[1]
             self.assertIn("\nmodel: inherit\n", front, name)
 
+    def test_a_skill_names_an_effort_only_where_it_needs_high(self) -> None:
+        for name, text in all_skills().items():
+            front = text.split("---", 2)[1]
+            efforts = re.findall(r"^effort:\s*(\S+)\s*$", front, re.MULTILINE)
+            self.assertIn(efforts, ([], ["high"]), name)
+        for flow in ("factory-small", "factory-medium"):
+            self.assertNotIn("\neffort:", read(flow).split("---", 2)[1], flow)
+
     def test_flow_stages_state_done_criteria(self) -> None:
         for flow in FLOWS:
             self.assertGreaterEqual(read(flow).count("**Done when:**"), 2, flow)
