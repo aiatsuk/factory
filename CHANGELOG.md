@@ -10,9 +10,10 @@ All notable changes to AI Factory. Newest first. Each version is tagged `vX.Y.Z`
   around. The red-tests rule is unchanged.
 - The final reviewer is started with `high` effort where the runtime lets one be set, in `ai-factory`
   and `factory-critic`.
-- `factory-small` and `factory-medium` no longer set `effort: medium` in their frontmatter, so both
-  flows run at the session's effort instead of lowering it for implementation. A skill names an
-  effort only where the job needs `high`; the other `model` and `effort` lines are unchanged.
+- `factory-small` and `factory-medium` no longer set `effort: medium` in their frontmatter, so
+  neither flow lowers the effort for implementation: started directly they run at the session's
+  effort, and reached through `ai-factory` they keep its `high`. A skill names an effort only where
+  the job needs `high`; the other `model` and `effort` lines are unchanged.
 
 ## 1.1.0 — 2026-12-09
 
