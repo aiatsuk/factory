@@ -14,7 +14,7 @@ A task that does not meet a gate goes back, not forward.
 
 **Requirement Gate** — the next stage may start only if: goal clear; user story clear; business rules fixed; acceptance criteria exist; non-goals exist; blocking questions closed; behavior verifiable. In the Large flow this gate is the Human Owner's approval: `Requirements Approved` or `Needs Clarification`.
 
-**Technical Gate** — implementation may start only if: affected systems understood; approach chosen; risks described; child tasks small enough; expected tests defined; protected/high-risk areas untouched without approval; the plan is simple, follows the project's conventions, and fits one PR (below).
+**Technical Gate** — implementation may start only if: affected systems understood; approach chosen; risks described; child tasks small enough; expected tests defined; no protected or high-risk area (a Large hard-trigger area in `factory-classify`, or a path the project's own guidance marks as protected) touched without approval; the plan is simple, follows the project's conventions, and fits one PR (below).
 
 **QA Gate** — the task may go to the final review only if: QA plan executed; failed scenarios resolved through triage; blockers fixed; retest done; final QA report ready.
 

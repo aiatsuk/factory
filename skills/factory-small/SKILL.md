@@ -100,7 +100,7 @@ A migration or schema/contract change always escalates: stopping the bleeding do
 
 - Change only what addresses the root cause. No drive-by refactors; if you touch unrelated code, stop and flag scope creep. Park out-of-scope issues with `// TODO(hotfix): <description>`.
 - A hotfix may accept a lesser issue to kill a worse one (fix a P0 while accepting a P2 side effect). Document the tradeoff in a `// TODO(hotfix): <known limitation + severity>` comment and in the PR description.
-- Ship a single, cherry-pick-friendly commit (`fix:` prefix) staging only fix-related files.
+- When the user asks for the commit, make it a single, cherry-pick-friendly commit (`fix:` prefix) staging only fix-related files.
 
 ### Evidence before the merge ask
 

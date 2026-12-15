@@ -29,7 +29,7 @@ There are no review gates between stages. Each stage owner finishes against the 
 - **Goal:** choose the simplest approach that meets every requirement and split it into child tasks an implementer can finish against explicit rules.
 - **Done when:**
   - `tech-plan.md` (template in `factory-artifacts`) names the affected systems, backend and client changes, API contract, state model, cache behavior, error handling, analytics, feature flag, risks with mitigations, and expected tests;
-  - the plan meets the Technical Gate in `factory-gates`: it adds no complexity a reviewer could not justify against a stated requirement, follows the project's own conventions, fits one reviewable PR (if not, propose a split and let the Human Owner decide), and touches no protected or high-risk area without the Human Owner's approval;
+  - the plan meets the Technical Gate in `factory-gates`: it adds no complexity a reviewer could not justify against a stated requirement, follows the project's own conventions, fits one reviewable PR (if not, propose a split and let the Human Owner decide), and touches no protected or high-risk area (a Large hard-trigger area in `factory-classify`, or a path the project's own guidance marks as protected) without the Human Owner's approval;
   - `decomposition.md` lists child tasks with title, area, scope, expected output, expected tests, dependencies, risk, and definition of done, and marks which are independent (no shared files or symbols, no dependency edges).
 - A Large hard trigger surfacing here (new domain model, migration, staged rollout, privacy/security) → escalate via `factory-classify`.
 
