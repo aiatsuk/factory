@@ -123,7 +123,7 @@ class ReviewReachesTheOwnerTest(unittest.TestCase):
         for flow in ("factory-medium", "factory-large"):
             text = read(flow)
             self.assertIn("Technical Gate", text, flow)
-            self.assertIn("protected or high-risk area without the Human Owner's approval", text, flow)
+            self.assertIn("protected or high-risk area (a Large hard-trigger area in `factory-classify`, or a path the project's own guidance marks as protected) without the Human Owner's approval", text, flow)
 
 
 class PromptStyleTest(unittest.TestCase):

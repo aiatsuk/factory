@@ -2,6 +2,16 @@
 
 All notable changes to AI Factory. Newest first. Each version is tagged `vX.Y.Z` on `main`.
 
+## 1.1.2 — 2026-12-15
+
+- Wording only. The Technical Gate now says what a "protected or high-risk area" is: a Large
+  hard-trigger area in `factory-classify`, or a path the project's own guidance marks as protected.
+- The `factory-small` hotfix commit line applies when the user asks for the commit, in agreement with
+  `ai-factory`'s "do not commit unless the user asks".
+- `factory-qa-loop`: tap coordinates come from the UI tree dump because its bounds are exact, where a
+  screenshot estimate is not; and when the user's or the project's instructions name a tool for driving
+  devices, the same runbook steps run through that tool (the adb runbook stays the default).
+
 ## 1.1.1 — 2026-12-14
 
 - Failures: a failed helper, build, test or background job is diagnosed first. An ordinary obstacle

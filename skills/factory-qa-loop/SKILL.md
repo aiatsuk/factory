@@ -30,7 +30,7 @@ The order is load-bearing: each step consumes the previous step's artifact. Whet
 - The slow parts (AVD boot, build and install) can start in the background while the plan is finalized.
 - For each scenario: capture the starting state, execute the steps, capture evidence, mark `pass` / `fail` / `blocked` / `not run`, record expected vs actual.
 - One device runs scenarios one after another. With several AVDs, scenario groups can be split across devices, one executor per device, merged into one report.
-- Execute through the adb runbook below; it is self-contained and maintained inside AI Factory.
+- Execute through the adb runbook below; it is self-contained and maintained inside AI Factory. When the user's or the project's own instructions name a tool for driving devices, run the same steps through that tool; the adb runbook is the default otherwise.
 - The runbook is Android-specific. For backend-only, web, or other non-Android scope there is no emulator pass: verify through automated tests plus an API/manual smoke checklist, mark emulator scenarios `not applicable` in the report, and say so plainly — never fake a device run.
 - Evidence layout inside the run folder: `screenshots/`, `ui-trees/`, `logcat.txt`.
 - **Done when:** every scenario has a status and evidence, or is `blocked` with its blocker named.
@@ -59,7 +59,7 @@ adb -s <serial> logcat -d > logcat.txt                      # save after; crashe
 
 Rules:
 
-- Derive tap coordinates from the UI tree dump, never from screenshots.
+- Take tap coordinates from the bounds in the UI tree dump, which are exact, rather than estimating them from a screenshot.
 - If a target node is missing and scrollable elements exist: swipe, re-dump, re-search at least once before concluding it is missing.
 - Never fake execution. No emulator, build, or test account → mark the scenarios `blocked` and report the blocker.
 
